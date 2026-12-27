@@ -1,24 +1,24 @@
 {
   "extensions": [
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-whatsapp/v0.2.0/manifest.json",
-      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.2.0/whatsapp-0.2.0.zip",
-      "packageSha256": "cfd0dc92faf8f97bbe5d5f8baee31089bb6310dea7d8bc34c73301047b199cf0"
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-whatsapp/v0.2.1/manifest.json",
+      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.2.1/whatsapp-0.2.1.zip",
+      "packageSha256": "7a04636f84007be3d1d0a619add3837699ce7f9267bda24ac789a37eb4d0fea7"
     },
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-signal/v0.2.0/manifest.json",
-      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.2.0/signal-0.2.0.zip",
-      "packageSha256": "c8e06626ade2397c3d3a29683b5fe6a89015de0eced31d4d996bc8348ee61736"
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-signal/v0.2.1/manifest.json",
+      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.2.1/signal-0.2.1.zip",
+      "packageSha256": "bea9f2cfef67bdbf9536025840c022539b3dcaf83aadb94793d3367c05ce416e"
     },
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-instagram/v0.1.0/manifest.json",
-      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-instagram/releases/download/v0.1.0/instagram-0.1.0.zip",
-      "packageSha256": "2141292521dc4ab0000f1e69b66dc556a61c1a316ad34b9de9ddeebfc84ef680"
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-instagram/v0.1.1/manifest.json",
+      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-instagram/releases/download/v0.1.1/instagram-0.1.1.zip",
+      "packageSha256": "260afc8bbc302355d45a4ad4fa841f48dbbafd5d8f0833f1b06d61b1900796b5"
     },
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-messenger/v0.1.0/manifest.json",
-      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-messenger/releases/download/v0.1.0/messenger-0.1.0.zip",
-      "packageSha256": "4af91028cfedefa38d1c215bed4355e60c6ab8787c5c93211ca6036c87a040a5"
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-messenger/v0.1.1/manifest.json",
+      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-messenger/releases/download/v0.1.1/messenger-0.1.1.zip",
+      "packageSha256": "84966c07487c3d29005a027692036cd98e3511f55b575ac4e0b484d6bec8df94"
     }
   ]
 }
