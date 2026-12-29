@@ -4,10 +4,14 @@
  *
  * For each repository listed in extensions.json (in order), this script:
  *   1. Reads the latest GitHub Release.
- *   2. Finds the release's single .zip asset and computes its SHA-256.
+ *   2. Finds the package .zip assets and computes their SHA-256.
+ *        - Native sidecars publish one zip per platform, identified by a
+ *          target suffix (e.g. `-windows-x64.zip` or `-x86_64-pc-windows-msvc.zip`).
+ *          These become a `packages` map keyed by host target.
+ *        - Older extensions publish one unlabelled zip, kept as `packageUrl`.
  *   3. Fetches manifest.json from the release tag and checks that its
  *      version matches the tag (tag without the leading "v").
- *   4. Emits { manifest, packageUrl, packageSha256 } for the catalog.
+ *   4. Emits { manifest, packages } or { manifest, packageUrl, packageSha256 }.
  *
  * Repositories with no published release yet (GitHub API 404) are skipped
  * with a warning; an existing catalog entry for that repository is kept.
@@ -32,6 +36,32 @@ const USER_AGENT = "strawberry-catalog-builder";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXTENSIONS_PATH = path.join(REPO_ROOT, "extensions.json");
 const CATALOG_PATH = path.join(REPO_ROOT, "catalog.json");
+
+/** Host target order in emitted packages maps. */
+export const TARGET_ORDER = [
+  "windows-x64",
+  "windows-arm64",
+  "linux-x64",
+  "linux-arm64",
+  "macos-arm64",
+  "macos-x64",
+];
+
+/** Release asset suffixes accepted for each host target. */
+const TARGET_SUFFIXES = [
+  ["-windows-x64.zip", "windows-x64"],
+  ["-x86_64-pc-windows-msvc.zip", "windows-x64"],
+  ["-windows-arm64.zip", "windows-arm64"],
+  ["-aarch64-pc-windows-msvc.zip", "windows-arm64"],
+  ["-linux-x64.zip", "linux-x64"],
+  ["-x86_64-unknown-linux-gnu.zip", "linux-x64"],
+  ["-linux-arm64.zip", "linux-arm64"],
+  ["-aarch64-unknown-linux-gnu.zip", "linux-arm64"],
+  ["-macos-arm64.zip", "macos-arm64"],
+  ["-aarch64-apple-darwin.zip", "macos-arm64"],
+  ["-macos-x64.zip", "macos-x64"],
+  ["-x86_64-apple-darwin.zip", "macos-x64"],
+];
 
 const USAGE = `Usage: node scripts/build-catalog.mjs [options]
 
@@ -152,6 +182,19 @@ async function downloadSha256(url, label) {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
+/** Map a release zip filename to its host target, or undefined when unlabelled. */
+export function targetForZip(name) {
+  const lower = name.toLowerCase();
+  for (const [suffix, target] of TARGET_SUFFIXES) {
+    if (lower.endsWith(suffix)) return target;
+  }
+  return undefined;
+}
+
+function assetUrl(asset) {
+  return typeof asset.browser_download_url === "string" ? asset.browser_download_url.trim() : "";
+}
+
 /** Resolve the catalog entry for one repository from its latest release. */
 async function resolveEntry({
   apiBase,
@@ -187,21 +230,67 @@ async function resolveEntry({
     const names = assets.map((asset) => asset?.name).filter(Boolean).join(", ") || "none";
     throw new Error(`${label}: release ${tag} has no .zip asset (found assets: ${names})`);
   }
-  if (zipAssets.length > 1) {
-    const names = zipAssets.map((asset) => asset.name).join(", ");
+
+  const targetAssets = new Map();
+  const unlabelledAssets = [];
+  for (const asset of zipAssets) {
+    const target = targetForZip(asset.name);
+    if (!target) {
+      unlabelledAssets.push(asset);
+      continue;
+    }
+    if (targetAssets.has(target)) {
+      const names = [targetAssets.get(target).asset.name, asset.name].join(", ");
+      throw new Error(
+        `${label}: release ${tag} has multiple .zip assets for ${target} (${names})`,
+      );
+    }
+    const url = assetUrl(asset);
+    if (!url) {
+      throw new Error(
+        `${label}: release ${tag} asset "${asset.name}" for ${target} has no browser_download_url`,
+      );
+    }
+    targetAssets.set(target, {
+      asset,
+      url,
+      sha256: await downloadSha256(url, `${label}@${tag}`),
+    });
+  }
+
+  let packageFields;
+  if (targetAssets.size > 0) {
+    if (unlabelledAssets.length > 0) {
+      warn(
+        `${label}: ignoring unlabelled .zip asset(s) (${unlabelledAssets
+          .map((asset) => asset.name)
+          .join(", ")}) because per-platform assets are present.`,
+      );
+    }
+    const packages = {};
+    for (const target of TARGET_ORDER) {
+      const entry = targetAssets.get(target);
+      if (entry) packages[target] = { url: entry.url, sha256: entry.sha256 };
+    }
+    packageFields = { packages };
+  } else if (unlabelledAssets.length === 1) {
+    const asset = unlabelledAssets[0];
+    const url = assetUrl(asset);
+    if (!url) {
+      throw new Error(
+        `${label}: release ${tag} .zip asset "${asset.name}" has no browser_download_url`,
+      );
+    }
+    packageFields = {
+      packageUrl: url,
+      packageSha256: await downloadSha256(url, `${label}@${tag}`),
+    };
+  } else {
+    const names = unlabelledAssets.map((asset) => asset.name).join(", ");
     throw new Error(
-      `${label}: release ${tag} has multiple .zip assets (${names}); expected exactly one`,
+      `${label}: release ${tag} has multiple unlabelled .zip assets (${names}); label packages with a host target suffix or attach a single zip`,
     );
   }
-
-  const asset = zipAssets[0];
-  const packageUrl =
-    typeof asset.browser_download_url === "string" ? asset.browser_download_url.trim() : "";
-  if (!packageUrl) {
-    throw new Error(`${label}: release ${tag} .zip asset "${asset.name}" has no browser_download_url`);
-  }
-
-  const packageSha256 = await downloadSha256(packageUrl, `${label}@${tag}`);
 
   const manifestPath = `${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(tag)}/manifest.json`;
   const manifestUrl = `https://raw.githubusercontent.com/${manifestPath}`;
@@ -225,8 +314,15 @@ async function resolveEntry({
   }
   validateManifest(manifest, { owner, repo, tag });
 
-  log(`${label}: resolved ${tag} (sha256 ${packageSha256})`);
-  return { manifest: manifestUrl, packageUrl, packageSha256 };
+  if (packageFields.packages) {
+    const summary = Object.entries(packageFields.packages)
+      .map(([target, pkg]) => `${target}=${pkg.sha256}`)
+      .join(", ");
+    log(`${label}: resolved ${tag} [${summary}]`);
+  } else {
+    log(`${label}: resolved ${tag} (sha256 ${packageFields.packageSha256})`);
+  }
+  return { manifest: manifestUrl, ...packageFields };
 }
 
 /** Whether an existing catalog entry points at the given repository. */
@@ -235,8 +331,18 @@ export function isEntryForRepo(entry, owner, repo) {
   const manifestPrefix = `https://raw.githubusercontent.com/${owner}/${repo}/`.toLowerCase();
   const packagePrefix = `https://github.com/${owner}/${repo}/releases/`.toLowerCase();
   const manifest = typeof entry.manifest === "string" ? entry.manifest.toLowerCase() : "";
-  const pkg = typeof entry.packageUrl === "string" ? entry.packageUrl.toLowerCase() : "";
-  return manifest.startsWith(manifestPrefix) || pkg.startsWith(packagePrefix);
+  if (manifest.startsWith(manifestPrefix)) return true;
+  if (typeof entry.packageUrl === "string" && entry.packageUrl.toLowerCase().startsWith(packagePrefix)) {
+    return true;
+  }
+  if (entry.packages && typeof entry.packages === "object" && !Array.isArray(entry.packages)) {
+    for (const pkg of Object.values(entry.packages)) {
+      if (pkg && typeof pkg.url === "string" && pkg.url.toLowerCase().startsWith(packagePrefix)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 export function formatCatalog(entries) {

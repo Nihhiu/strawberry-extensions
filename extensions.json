@@ -4,6 +4,7 @@
     "strawberry-extension-whatsapp",
     "strawberry-extension-signal",
     "strawberry-extension-instagram",
-    "strawberry-extension-messenger"
+    "strawberry-extension-messenger",
+    "strawberry-extension-telegram"
   ]
 }

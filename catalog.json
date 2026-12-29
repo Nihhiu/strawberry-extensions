@@ -1,24 +1,96 @@
 {
   "extensions": [
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-whatsapp/v0.3.1/manifest.json",
-      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.3.1/whatsapp-0.3.1.zip",
-      "packageSha256": "b80bfb97882d0753de1036791732c1ce5eb71372ad842729978be5e7ea9b3e35"
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-whatsapp/v0.4.0/manifest.json",
+      "packages": {
+        "windows-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-x86_64-pc-windows-msvc.zip",
+          "sha256": "37a241ceb513a9e1796530bf55bebefd3a6e12e5557d2eadef123051d9e9135a"
+        },
+        "linux-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-x86_64-unknown-linux-gnu.zip",
+          "sha256": "b80ace498bb9fa9922d7c1bd654ddbb9ffb2d5fd191913250e386365d438568e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-aarch64-unknown-linux-gnu.zip",
+          "sha256": "887d679b1da95517ae259022ffb5c3ceb15d60b27050d2eb2dec8d28b0b1cc6d"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-aarch64-apple-darwin.zip",
+          "sha256": "1dd09417c2ca3012b85da1aa4943eb7447e93ed9cc5a7e9cd8c95c4a538735fd"
+        },
+        "macos-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-x86_64-apple-darwin.zip",
+          "sha256": "d8764159a9b9635df946a7766aeb8ce6e18a0d0e749a0966e57ab0760265ce06"
+        }
+      }
     },
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-signal/v0.3.0/manifest.json",
-      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.3.0/signal-0.3.0.zip",
-      "packageSha256": "b6641787491d892c354fc0a2e7f5b5b50eff85d686f63d481c0a45dbfffbc1bc"
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-signal/v0.4.0/manifest.json",
+      "packages": {
+        "windows-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.4.0/signal-0.4.0-x86_64-pc-windows-msvc.zip",
+          "sha256": "77611ee356a7b9b3bf9dc0d96ea749487c35e5c95bc08cfc57aeca2f315419b5"
+        },
+        "linux-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.4.0/signal-0.4.0-x86_64-unknown-linux-gnu.zip",
+          "sha256": "1c5a8ff9567a0c7a0ad541be8d8c8baa7d08ebb4cd56c626041651b249c6db22"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.4.0/signal-0.4.0-aarch64-unknown-linux-gnu.zip",
+          "sha256": "51ae247ff209a175415a337a5b1f735f0c7c27bf6717cdb4c1d21d37e9a7779e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.4.0/signal-0.4.0-aarch64-apple-darwin.zip",
+          "sha256": "9f4885d72812d7f89a454950ae14a98d522b919aa14a4cdfa16e9afa132b34bb"
+        },
+        "macos-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.4.0/signal-0.4.0-x86_64-apple-darwin.zip",
+          "sha256": "8cf498bdd71394b521a82fe9b5cee77ae6cf9c023541360647e5aac6b9ff161c"
+        }
+      }
     },
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-instagram/v0.2.1/manifest.json",
-      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-instagram/releases/download/v0.2.1/instagram-0.2.1.zip",
-      "packageSha256": "3cdecd1d6b47c75d9840a2aa9fd070a0bb2fcd369791bf2c2aec348310b82577"
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-instagram/v0.3.0/manifest.json",
+      "packages": {
+        "windows-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-instagram/releases/download/v0.3.0/instagram-0.3.0-windows-x64.zip",
+          "sha256": "dd260b40b0848aed8efb7b0aceb60ca74ec299c6706035b8a30b131ea7457ea8"
+        },
+        "linux-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-instagram/releases/download/v0.3.0/instagram-0.3.0-linux-x64.zip",
+          "sha256": "ea77a6b9ce817c6d8103336aa058647c3a0792f3c7cfa938b3cc89b167dfd4d2"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-instagram/releases/download/v0.3.0/instagram-0.3.0-macos-arm64.zip",
+          "sha256": "34467306a0f2b3683e4de37df08c364eac280b874ae42e323f951c10ff6338d8"
+        },
+        "macos-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-instagram/releases/download/v0.3.0/instagram-0.3.0-macos-x64.zip",
+          "sha256": "b39ca1dc695bf12abd4be23acf1ecc47cbb754df802a688eaeb9debf8c890c7d"
+        }
+      }
     },
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-messenger/v0.2.0/manifest.json",
-      "packageUrl": "https://github.com/Nihhiu/strawberry-extension-messenger/releases/download/v0.2.0/messenger-0.2.0.zip",
-      "packageSha256": "d2fb3f5b49c82ac1a315e4f3525b3d7738f34f4341a181b74a2fee854c537036"
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-messenger/v0.3.0/manifest.json",
+      "packages": {
+        "windows-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-messenger/releases/download/v0.3.0/messenger-0.3.0-windows-x64.zip",
+          "sha256": "9519900ac61336343e5c7af310ac7d84b43c55733845a89314c8b51dd493677f"
+        },
+        "linux-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-messenger/releases/download/v0.3.0/messenger-0.3.0-linux-x64.zip",
+          "sha256": "4751b0624c557bfe9d707984f93efb0ceb0d8da88aacb31e76fdfa7c69f718d8"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-messenger/releases/download/v0.3.0/messenger-0.3.0-macos-arm64.zip",
+          "sha256": "1b6a3b0ee4c03970f9921fce7009e6f09a2da713f7be2c6066a2b93660a62905"
+        },
+        "macos-x64": {
+          "url": "https://github.com/Nihhiu/strawberry-extension-messenger/releases/download/v0.3.0/messenger-0.3.0-macos-x64.zip",
+          "sha256": "62d31e3b81a1f899434720bde1fd06a8059373be553b8cfbfad69f71d1b27468"
+        }
+      }
     }
   ]
 }
