@@ -1,27 +1,27 @@
 {
   "extensions": [
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-whatsapp/v0.4.0/manifest.json",
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-whatsapp/v0.4.1/manifest.json",
       "packages": {
         "windows-x64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-x86_64-pc-windows-msvc.zip",
-          "sha256": "37a241ceb513a9e1796530bf55bebefd3a6e12e5557d2eadef123051d9e9135a"
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.1/whatsapp-0.4.1-x86_64-pc-windows-msvc.zip",
+          "sha256": "97123923ac235a2087c9266d7c5bf0ea5b670a550593131422e80fc53671f9fc"
         },
         "linux-x64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-x86_64-unknown-linux-gnu.zip",
-          "sha256": "b80ace498bb9fa9922d7c1bd654ddbb9ffb2d5fd191913250e386365d438568e"
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.1/whatsapp-0.4.1-x86_64-unknown-linux-gnu.zip",
+          "sha256": "6843dfcb62978d2761db551ef3a0ea63543f666dab96aeff763c31026140492c"
         },
         "linux-arm64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-aarch64-unknown-linux-gnu.zip",
-          "sha256": "887d679b1da95517ae259022ffb5c3ceb15d60b27050d2eb2dec8d28b0b1cc6d"
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.1/whatsapp-0.4.1-aarch64-unknown-linux-gnu.zip",
+          "sha256": "c0ddac48ffaae6b001e47093dd7187476f11d1fe45731c06ffef46943b91307f"
         },
         "macos-arm64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-aarch64-apple-darwin.zip",
-          "sha256": "1dd09417c2ca3012b85da1aa4943eb7447e93ed9cc5a7e9cd8c95c4a538735fd"
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.1/whatsapp-0.4.1-aarch64-apple-darwin.zip",
+          "sha256": "2f7fa8f44483a351fa40ae9c78ea40df9b45f95e409d18f84f36eb43fcb12a52"
         },
         "macos-x64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.0/whatsapp-0.4.0-x86_64-apple-darwin.zip",
-          "sha256": "d8764159a9b9635df946a7766aeb8ce6e18a0d0e749a0966e57ab0760265ce06"
+          "url": "https://github.com/Nihhiu/strawberry-extension-whatsapp/releases/download/v0.4.1/whatsapp-0.4.1-x86_64-apple-darwin.zip",
+          "sha256": "1c80f51aab90cd24be60f70784f150e537db4a330253b8978836db0f3f797dd5"
         }
       }
     },
