@@ -26,27 +26,27 @@
       }
     },
     {
-      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-signal/v0.5.0/manifest.json",
+      "manifest": "https://raw.githubusercontent.com/Nihhiu/strawberry-extension-signal/v0.5.1/manifest.json",
       "packages": {
         "windows-x64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.0/signal-0.5.0-x86_64-pc-windows-msvc.zip",
-          "sha256": "b87aaf33ce1346a05da98f6a03f69111f247b76a2e87ad3985bd118ab33c1b8c"
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.1/signal-0.5.1-x86_64-pc-windows-msvc.zip",
+          "sha256": "87c66c5f0ecbaf4793cbe23c68a0821a3e64bbfa39912e34e4608a8c562c5bfc"
         },
         "linux-x64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.0/signal-0.5.0-x86_64-unknown-linux-gnu.zip",
-          "sha256": "1edab222754a09c99ed401310fbf911fc4d07e4a88652d035a54e456895aa9d1"
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.1/signal-0.5.1-x86_64-unknown-linux-gnu.zip",
+          "sha256": "7ee40c5fe4cf3c396fb2ef95aa07c41f2e6b5d3b38e6030369bfcfda2d90c5eb"
         },
         "linux-arm64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.0/signal-0.5.0-aarch64-unknown-linux-gnu.zip",
-          "sha256": "3f1ff9ec3fa34c1d830e8037550044725b255dc70f2f31383810ca0f1f5ff43e"
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.1/signal-0.5.1-aarch64-unknown-linux-gnu.zip",
+          "sha256": "d1e9541b3671cdc884de7183830373174ff3de327955f5b881b1a26ef8bad2bb"
         },
         "macos-arm64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.0/signal-0.5.0-aarch64-apple-darwin.zip",
-          "sha256": "b9705ff516cc375e133837bcf55588cfe7a9c53a02867fff9a4dbf128d0c81f8"
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.1/signal-0.5.1-aarch64-apple-darwin.zip",
+          "sha256": "61d7d0f8e648a8b0054d67549fbf93fffec6ec8b5427d29b86cc5fe026c2b996"
         },
         "macos-x64": {
-          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.0/signal-0.5.0-x86_64-apple-darwin.zip",
-          "sha256": "d0705963fcfee59d1850d441d933cef46e0fd9b392150e53671df96d01d2a47c"
+          "url": "https://github.com/Nihhiu/strawberry-extension-signal/releases/download/v0.5.1/signal-0.5.1-x86_64-apple-darwin.zip",
+          "sha256": "b77c3471476b3f00f296476b41413576f572c7713f666a87b08496f9d1026c18"
         }
       }
     },
